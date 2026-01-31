@@ -11,63 +11,108 @@ import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import marketRoutes from './routes/marketRoutes.js';
-import { seedInitialStocksIfNeeded, loadPricesIntoMemory, tickPrices, seedHistoricalCandlesIfNeeded } from './services/marketService.js';
+
+import {
+  seedInitialStocksIfNeeded,
+  loadPricesIntoMemory,
+  tickPrices,
+  seedHistoricalCandlesIfNeeded
+} from './services/marketService.js';
+
 import { seedDefaultCourses } from './seed/seedCourses.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/tradelearn';
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const MONGO_URI =
+  process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/tradelearn';
 
-// Basic middleware
-console.log(`Setting up CORS for origin: ${CLIENT_URL}`);
-app.use(cors({ origin: CLIENT_URL, credentials: true }));
+/* =========================
+   ✅ CORS CONFIG (FIXED)
+========================= */
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://tradelearn-1.onrender.com'
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  })
+);
+
+/* =========================
+   BASIC MIDDLEWARE
+========================= */
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
 
-// Simple health check
+/* =========================
+   HEALTH CHECK
+========================= */
+
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'TradeLearn API' });
+  res.status(200).json({
+    status: 'ok',
+    service: 'TradeLearn API',
+  });
 });
 
-// API routes
+/* =========================
+   API ROUTES
+========================= */
+
 app.use('/api/auth', authRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/market', marketRoutes);
 
-// Global error handler
+/* =========================
+   GLOBAL ERROR HANDLER
+========================= */
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error('Global error handler:', err);
-  const status = err.status || 500;
-  res.status(status).json({
+  res.status(err.status || 500).json({
     message: err.message || 'Internal server error',
   });
 });
 
-// Mongo connection and server start
+/* =========================
+   DB CONNECT + SERVER START
+========================= */
+
 mongoose
   .connect(MONGO_URI)
   .then(async () => {
     console.log('MongoDB connected');
+
     await seedInitialStocksIfNeeded();
     await seedHistoricalCandlesIfNeeded();
     await loadPricesIntoMemory();
     await seedDefaultCourses();
 
-    // Start simple market price simulator
+    // Market price simulation
     setInterval(() => {
-      tickPrices().catch((err) => console.error('tickPrices error', err));
+      tickPrices().catch((err) =>
+        console.error('tickPrices error:', err)
+      );
     }, 5000);
 
     app.listen(PORT, () => {
-      console.log(`TradeLearn API running on port ${PORT}`);
+      console.log(`🚀 TradeLearn API running on port ${PORT}`);
     });
   })
   .catch((err) => {
     console.error('MongoDB connection error:', err);
     process.exit(1);
   });
-
