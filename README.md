@@ -1,61 +1,86 @@
-radeLearn – AI-Powered Stock Learning & Virtual Trading Platform
-Overview
+# TradeLearn – AI-Powered Stock Learning & Virtual Trading Platform
 
-TradeLearn is a full-stack MERN application that helps users learn stock market investing through a risk-free virtual trading environment. It combines real-time market data, educational resources, AI-powered assistance, portfolio tracking, and performance analytics to provide a practical learning experience for beginners and aspiring investors.
+## Overview
 
-Features
-Virtual Stock Trading (Paper Trading)
-Real-Time Stock Prices
-Interactive Stock Charts
-AI Investment Chatbot
-Stock Market Learning Modules
-Daily Quizzes and Assessments
-Portfolio Management
-Watchlist Management
-Company Search
-Leaderboard and Ranking
-Profit/Loss Analytics
-Performance Dashboard
-Market News Integration
-Notifications and Alerts
-User Profile Management
-Secure JWT Authentication
-Responsive User Interface
-Dark and Light Mode Support
-Tech Stack
-Frontend
-React.js
-Vite
-Tailwind CSS
-React Router DOM
-Axios
-Chart.js / Recharts
-Backend
-Node.js
-Express.js
-JWT Authentication
-bcrypt.js
-REST APIs
-Database
-MongoDB
-Mongoose
-External APIs
-Yahoo Finance API / Alpha Vantage API
-OpenAI API / Gemini API
-Deployment
-Frontend: Vercel
-Backend: Render
-Database: MongoDB Atlas
-Project Structure
+TradeLearn is a full-stack MERN application designed to help users learn stock market investing through a risk-free virtual trading environment. The platform integrates real-time market data, interactive stock charts, AI-powered assistance, educational content, portfolio management, and performance analytics to provide a practical and engaging learning experience for beginners and aspiring investors.
+
+---
+
+## Features
+
+- Virtual Stock Trading (Paper Trading)
+- Real-Time Stock Market Data
+- Interactive Stock Charts
+- Portfolio Management
+- Watchlist Management
+- AI Investment Chatbot
+- Learning Modules
+- Daily Quizzes and Assessments
+- Leaderboard and Rankings
+- Company Search
+- Market News Integration
+- Profit and Loss Analytics
+- User Dashboard
+- Notifications and Alerts
+- Secure Authentication (JWT)
+- Responsive User Interface
+- Dark and Light Mode
+
+---
+
+## Technology Stack
+
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
+- Chart.js / Recharts
+
+### Backend
+- Node.js
+- Express.js
+- JWT Authentication
+- bcrypt.js
+- REST APIs
+
+### Database
+- MongoDB
+- Mongoose
+
+### External APIs
+- Yahoo Finance API / Alpha Vantage API
+- OpenAI API / Gemini API
+
+### Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+---
+
+## Project Structure
+
+```text
 TradeLearn/
 │
 ├── client/
+│   ├── public/
 │   ├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── services/
-│   ├── hooks/
-│   └── assets/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── context/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── server/
 │   ├── config/
@@ -63,30 +88,49 @@ TradeLearn/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   └── utils/
+│   ├── services/
+│   ├── utils/
+│   ├── app.js
+│   └── server.js
 │
+├── .env
 ├── package.json
 ├── README.md
-└── .env
-Installation
-Clone the Repository
-git clone https://github.com/yourusername/tradelearn.git
+└── LICENSE
+```
+
+---
+
+## Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/your-username/tradelearn.git
 cd tradelearn
-Install Dependencies
+```
 
-Frontend
+### Install Frontend Dependencies
 
+```bash
 cd client
 npm install
+```
 
-Backend
+### Install Backend Dependencies
 
+```bash
 cd ../server
 npm install
-Environment Variables
+```
 
-Create a .env file inside the server directory.
+---
 
+## Environment Variables
+
+Create a `.env` file inside the `server` folder.
+
+```env
 PORT=5000
 
 MONGODB_URI=your_mongodb_connection_string
@@ -95,71 +139,111 @@ JWT_SECRET=your_jwt_secret
 
 OPENAI_API_KEY=your_openai_api_key
 
-ALPHA_VANTAGE_API_KEY=your_stock_api_key
-Run the Application
+STOCK_API_KEY=your_stock_api_key
+```
 
-Start Backend
+---
 
+## Running the Project
+
+### Start Backend
+
+```bash
 cd server
 npm run dev
+```
 
-Start Frontend
+### Start Frontend
 
+```bash
 cd client
 npm run dev
-Modules
-Authentication
-User Registration
-User Login
-JWT Authentication
-Password Encryption
-Dashboard
-Market Overview
-Portfolio Summary
-Stock Watchlist
-Learning Progress
-Virtual Trading
-Buy Stocks
-Sell Stocks
-Transaction History
-Portfolio Analytics
-Learning Center
-Beginner Tutorials
-Investment Guides
-Quizzes
-Progress Tracking
-AI Assistant
-Stock-Related Questions
-Investment Concepts
-Learning Support
-Market Insights
-Analytics
-Portfolio Performance
-Profit and Loss Reports
-Investment History
-Leaderboard
-Future Enhancements
-Multiplayer Trading Competitions
-Social Community and Discussions
-Advanced Portfolio Analytics
-AI-Based Stock Recommendations
-Sentiment Analysis from Financial News
-Mobile Application
-Email Notifications
-Multi-Language Support
-Cryptocurrency Trading Simulation
-Certificate Generation for Course Completion
-Learning Outcomes
-Full-Stack MERN Development
-REST API Development
-JWT Authentication
-MongoDB Database Design
-API Integration
-State Management
-Responsive UI Development
-Real-Time Data Handling
-AI API Integration
-Secure Web Application Development
-License
+```
+
+---
+
+## Modules
+
+### Authentication
+- User Registration
+- User Login
+- JWT Authentication
+- Password Encryption
+
+### Dashboard
+- Portfolio Overview
+- Market Summary
+- Learning Progress
+- Watchlist
+
+### Virtual Trading
+- Buy Stocks
+- Sell Stocks
+- Transaction History
+- Portfolio Tracking
+- Profit and Loss Calculation
+
+### Learning Platform
+- Beginner Guides
+- Stock Market Tutorials
+- Investment Strategies
+- Interactive Quizzes
+
+### AI Assistant
+- Investment Guidance
+- Stock Market Concepts
+- Learning Support
+- Frequently Asked Questions
+
+### Analytics
+- Portfolio Performance
+- Investment Reports
+- Trading Statistics
+- Leaderboard Rankings
+
+---
+
+## Security
+
+- JWT Authentication
+- Password Hashing using bcrypt
+- Protected Routes
+- Input Validation
+- Environment Variable Protection
+- REST API Security
+
+---
+
+## Future Enhancements
+
+- AI-Based Stock Recommendations
+- Social Trading Community
+- Real-Time News Sentiment Analysis
+- Cryptocurrency Trading Simulation
+- Mobile Application
+- Email Notifications
+- Multi-Language Support
+- Advanced Portfolio Analytics
+- Trading Challenges
+- Certificate Generation
+
+---
+
+## Learning Outcomes
+
+- Full-Stack MERN Development
+- REST API Development
+- MongoDB Database Design
+- JWT Authentication
+- API Integration
+- Responsive UI Design
+- State Management
+- Real-Time Data Handling
+- AI API Integration
+- Secure Web Application Development
+
+---
+
+## License
 
 This project is developed for educational and portfolio purposes.
